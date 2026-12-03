@@ -1,0 +1,7 @@
+/app/src/main/java/com/knf/dev/demo/crudapplication/exception/ResourceNotFoundException.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/model/User.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/exception/CustomErrorResponse.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/repository/UserRepository.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/CrudApplication.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/exception/GlobalExceptionHandler.java
+/app/src/main/java/com/knf/dev/demo/crudapplication/controller/UserController.java

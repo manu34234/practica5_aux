@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:6.0
+
+  backend:
+    build:
+      context: ./backend/crud-application
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/userdb
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./frontend/crud-application
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+

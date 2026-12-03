@@ -1,0 +1,45 @@
+name: test-build-deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test backend
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e MAVEN_CONFIG=/tmp/.m2 \
+            -v "$PWD/backend/crud-application":/app \
+            -w /app \
+            maven:3.9.9-eclipse-temurin-17 mvn -B test
+
+  build:
+    needs: test
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build images
+        run: docker compose build --no-cache
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy
+        run: |
+          docker compose down --remove-orphans
+          docker compose up -d --build
